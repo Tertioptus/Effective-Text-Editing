@@ -7,16 +7,17 @@
     <link rel="stylesheet" href="html/font.css">
     <link rel="stylesheet" href="html/header.css">
     <link rel="stylesheet" href="html/content.css">
-    <script src="html/code-copy.js" defer></script>
+e   <script src="html/code-copy.js" defer></script>
+    <script src="html/regenesis.js" defer></script>
     <style>
-        header {
+        body > header {
             background: #2A7B9B;
             background: linear-gradient(90deg, rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
         }
     </style>
 </head>
 <body>
-    <header>
+    <header class="freeze">
         <h1>Effective Text Editing</h1>
         <div id="backReferences"><a href="../memoir/qr8/@illumifin.work.employer/Illumifin-Development.html">illumifin development</a></div>
     </header>
@@ -25,11 +26,11 @@
             <a href="http://">Philosophy</a>
             <ul>
                 <li>
-                    <a href="#lie">lie</a>,
+                    <a href="#lie">lie</a>
                     <a href="#hides">hides</a>
                 </li>
                 <li>
-                    <a href="#code">code</a>,
+                    <a href="#code">code</a>
                     <a href="#abstract">abstract</a>
                 </li>
                 <li><a href="#abstraction-immersion">Abstraction vs Immersion</a></li>
@@ -37,6 +38,12 @@
         </div>
         <div class="col">
             <a href="#html">HTML</a>
+            <ul>
+                <li><a href="#html-backlog">Backlog</a></li>
+                <li>CSS</li>
+                <li>JS</li>
+                <li><a href="#html">Cheat Sheet</a></li>
+            </ul>
         </div>
         <div class="col">
             <a href="#vim">Vim</a>
@@ -56,7 +63,7 @@
     <main>
         <h2 id="philosophy">Philosophy</h2>
         <p>
-            WYSIWYG as a moniker for popular processing systems (e.g., MS Word, Google Documents) is either a <b>lie</b> (because it shows codes during the editing process that will not print out) or it truly <b>hides</b> most structural and classification markers of the elements in documents such that maintaining the control over style is inversely correllated with the addition of content; basically, the more content, the more unweildy the content is to maintain, to the point of suppressing content accessibility altogether. The infrastructure to most complex constructions (e.g., web site, house) is often hidden as much as possible to facilitate maximum immersion for the primary usage, but the infrastructure is needed to make modifications versus having to create anew. WYSIWYG systems try to do both, but <b>you can't master the infrastructure if can never see it</b>.
+            WYSIWYG as a moniker for popular processing systems (e.g., MS Word, Google Documents) is either a <b>lie</b> (because it shows codes during the editing process that will not print out) or it truly <b>hides</b> most structural and classification markers of the elements in documents such that maintaining the control over style is inversely correllated with the addition of content; basically, the more content, the more unweildy the content is to maintain, to the point of suppressing content accessibility altogether. The infrastructure to most complex constructions (e.g., web site, house) is often hidden as much as possible to facilitate maximum immersion for the primary usage, but the infrastructure is needed to make modifications versus having to create anew. WYSIWYG systems try to do both, but <b>you can't master the infrastructure if you can never see it</b>.
         </p>
         <p>
             <b id="code">Code</b>, even from its earliest until now, is a simple collection of unique tokens in which to identify separate contructs. Around 2020 it became fashionable to mock "woke" journalists (upon layoffs) to "learn to code", and while their retort to sociental oppression around gamer-gate and other political pressure is understandable, the term is a misnomer. More accurately, they should say "learn to comprehensively <b id="abstract">abstract</b> constructs and elegantly re-compose them." Yet, I admit, it just doesn't fall off the tongue well. The point being that thing we come to all "coding" is more signifcantly about how we create a context of various elements of which to a assign unique codes. 
@@ -83,14 +90,28 @@
     </dl>
 
     <h2 id="html">HTML</h2>
-    <p>The integrated browser in VS Code can be used to view live updates of HTML files upon saved changes.</p>
+
+    <section id="html-backlog">
+        <header>Backlog</header>
+        <ul>
+            <li>
+                Use output tag for list calculation results. See <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output">output reference</a>.
+            </li>
+        </ul>
+    </section>
 
     <a href="https://cssgradient.io/">Banner Gradient</a>
-
+    <br>
+    <a href="https://html.com/blog/html-5-cheat-sheets/"><img src="https://html.com/wp-content/uploads/html5_cheat_sheet_tags.png" width="1000" alt="HTML cheat sheet">
+    </a>
     <h2 id="vim">Vim</h2>
 
     <h3 id="top-new-skills">Top New Skills</h3>
     <ol>
+        <li>
+            <b>HTML encode</b>
+            <p>Press CTRL+e to encode escape characters.</p>
+        </li>
         <li>
             <b>Text Autocompletion</b>
             <p>Press CTRL-N after typing a few characters to get text complete. <a href="https://www.baeldung.com/linux/vim-autocomplete">More info.</a></p>
