@@ -123,9 +123,10 @@ if has("autocmd")
 \ endif
 
 "-------------------CUSTOM_MARKDOWN_TOOLS-------------------
-" Clear
+" Comment
 execute "set <A-C>=\033c"
-au BufNewFile,BufRead *.md nmap <A-C> :silent! s/\*\\|\~//g<CR>
+au BufNewFile,BufRead *.md nmap <A-C> yi[<esc>pi]: #
+"au BufNewFile,BufRead *.md nmap <A-C> yi[//]: # (<esc>p<esc>)
 
 " Embolden
 execute "set <A-E>=\033e"
