@@ -94,3 +94,15 @@ td:first-child {
 pre {
     border-style: ridge;
 }
+table.subdivided tr:first-child th {
+    background-color: #000;
+    color: #FFF;
+}
+
+table.subdivided td:first-child {
+    text-align: center;
+}
+table.subdivided td {
+    /* Navajo White to match with RefCard routine notes https://htmlcolorcodes.com/colors/shades-of-orange/ */
+    background-color: #FFDEAD
+}
