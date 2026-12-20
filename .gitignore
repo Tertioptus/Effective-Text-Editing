@@ -1,6 +1,7 @@
 ## Custom
 .tex/
 transient/
+*.ps
 
 ## Core latex/pdflatex auxiliary files:
 *.aux
