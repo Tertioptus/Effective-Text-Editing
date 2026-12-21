@@ -24,6 +24,7 @@ lxn() {
     cp ~/templates/main.tex $1
     cp ~/templates/.gitignore .gitignore
 }
+alias lx='mkdir -p .tex; pdflatex -output-directory .tex' 
 alias ls='ls -1'
 alias put='git pull && git add -A && git commit -m "put: quick commit and push update" && git push'
 
