@@ -50,16 +50,32 @@ set ttimeout
 set ttimeoutlen=1
 set ttyfast
 
+" Change leader from \ to <Space> for convenience.
+let mapleader="\<Space>"
+
+" Emmet-Vim
+let g:user_emmet_leader_key=','
+
+" Turn on Markdown folding.
+"let g:markdown_folding = 1
+"set foldlevel=99
+"augroup AutoSaveFolds
+"  autocmd!
+"  autocmd BufWinLeave * mkview
+  " The below line seems to cause in error while loading :term
+"  autocmd BufWinEnter * silent loadview
+"augroup END
+
 "-------------------KEY_MAPPINGS-------------------
 " Fix start with replace mode issue.
 nnoremap <esc>^[ <esc>^[
 
 " Bind window switching commands directly to the CTRL key.
-noremap <silent> <C-h> <C-W>h
-noremap <silent> <C-j> <C-W>j
-noremap <silent> <C-k> <C-W>k
-noremap <silent> <C-l> <C-W>l
-noremap <silent> <C-x> <C-W>x
+nnoremap <silent> <C-h> <C-W>h
+nnoremap <silent> <C-j> <C-W>j
+nnoremap <silent> <C-k> <C-W>k
+nnoremap <silent> <C-l> <C-W>l
+nnoremap <silent> <C-x> <C-W>x
 
 " Use F5 to redraw page, particularly after shell commands.
 nnoremap <F5> :silent :make<CR>:redr!<CR>
@@ -67,6 +83,9 @@ nnoremap <F5> :silent :make<CR>:redr!<CR>
 " Type '\cd' in normal mode to move the working directory to
 " that of the file in focus
 nnoremap <leader>cd :lcd %:h<CR>
+
+" Type '\cl' in normal mode to yank current file.
+nnoremap <leader>cl :let @"=expand("%:p")<CR>
 
 " In visual mode, <leader>y copies selection to Windows clipboard
 if executable('clip.exe')
@@ -77,7 +96,8 @@ endif
 xnoremap <Leader>d y:echo system("dict ".shellescape(@"))<CR>
 
 "-------------------COMMAND_MAPPINGS-------------------
-" Render html from current file" % - Current buffer's file name.
+" Render html from current file
+" % - Current buffer's file name.
 " :p - Expands to the full path of the file.
 " :r - Removes the file extension.
 " :e - Extracts the file extension.
@@ -85,20 +105,16 @@ xnoremap <Leader>d y:echo system("dict ".shellescape(@"))<CR>
 " :t - Tail of directory path.
 if executable('explorer.exe')
 "    au BufNewFile,BufRead *.md command! Ren :silent !mkdir -p transient && pandoc % -o ${PWD}"transient/%:p:r".html -s --quiet && echo "%:p:r".html && cd "%:p:h" && echo "%:p:h" && echo "%:t:r" && explorer.exe "%:t:r".html
-    au BufNewFile,BufRead *.md command! Ren :silent !mkdir -p transient && pandoc % -o ${PWD}"/transient/%:t:r".html -s --quiet && cd transient && explorer.exe "transient/,%:t:r".html
-    " On windows, calling chrome.exe directly against the pdf did not work well.
-    " So lauching the directory in explorer works well enough.
+"    au BufNewFile,BufRead *.md command! Ren :silent !mkdir -p transient && pandoc % -o ${PWD}"/transient/%:t:r".html -s --quiet && cd transient && explorer.exe "transient/,%:t:r".html
+
+    au BufNewFile,BufRead *.md command! Rentoc :silent !mkdir -p transient && pandoc --toc % -o ${PWD}"/transient/%:t:r".html -s --quiet && cd transient && explorer.exe "transient/,%:t:r".html
+
+"
     au BufNewFile,BufRead *.tex command! Ren :silent !mkdir -p .tex; pdflatex -output-directory .tex % && cd "%:p:h" && explorer.exe .tex
-
-elseif executable('chromium')
-    " Render html from current file  
-    au BufNewFile,BufRead *.md command! Ren :!pandoc % -o output.html -s --quiet && chromium output.html
-
-    au BufNewFile,BufRead *.tex command! Ren :silent !pdflatex % && chromium "%:p:r".pdf
-
-    "Latex publish pdf
-    au BufNewFile,BufRead *.tex nnoremap <leader>p :w<CR>:!pdflatex -jobname `basename $PWD` main.tex<CR>:!cp *.pdf /mnt/chromeos/GoogleDrive/MyDrive/books/<CR>
 endif
+
+" Run latex
+command! LX !mkdir -p .tex; pdflatex -output-directory .tex % && cd "%:p:h"
 
 " Show today's project bash.
 command! Pbt :r !find . -name "$(date +\%Y\%m\%d)*xpf*md" -printf "\%f\n"
@@ -109,6 +125,7 @@ command! Pbtx :r !find . -name "$(date +\%Y\%m\%d)*xpf*md"
 :command Wq wq
 :command W w
 :command Q q
+
 
 "-------------------CONSOLE_ADJUSTMENT-------------------
 " Sets and resets cursor as vertical bar and block for Vim insert and normal mode, then resets it upon Vim exit.
@@ -123,10 +140,9 @@ if has("autocmd")
 \ endif
 
 "-------------------CUSTOM_MARKDOWN_TOOLS-------------------
-" Comment
+" Clear
 execute "set <A-C>=\033c"
-au BufNewFile,BufRead *.md nmap <A-C> yi[<esc>pi]: #
-"au BufNewFile,BufRead *.md nmap <A-C> yi[//]: # (<esc>p<esc>)
+au BufNewFile,BufRead *.md nmap <A-C> :silent! s/\*\\|\~//g<CR>
 
 " Embolden
 execute "set <A-E>=\033e"
@@ -155,4 +171,21 @@ au BufNewFile,BufRead *Conversation*.md nmap <A-H> o* **History**:<CR>    <esc>"
 
 execute "set <A-T>=\033t"
 au BufNewFile,BufRead *Conversation*.md nmap <A-T> o* **Thread**: 
+
+" Insert Today's Date
+au BufNewFile,BufRead *.md nnoremap <leader>td i## <C-r>=strftime("%Y%m%d")<CR><Esc>
+
+" Exploration Log Tools
+au BufNewFile,BufRead *Exploration*.md nnoremap <leader>el o<CR>### ???<CR>[//]:<>()
+au BufNewFile,BufRead *Exploration*.md nnoremap <leader>ex o[//]:<>(extracted_exploration)
+au BufNewFile,BufRead *Exploration*.md nnoremap <leader>em o[//]:<>(embedded_exploration)<esc>
 endif
+
+function! HtmlEscape()
+    silent! s/&/\&amp;/g
+    silent! s/</\&lt;/g
+    silent! s/>/\&gt;/g
+endfunction
+
+" Map to Ctrl+e in Visual mode to encode escape characters in selected text.
+vnoremap <C-e> :call HtmlEscape()<CR>
